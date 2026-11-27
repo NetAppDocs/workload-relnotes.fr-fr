@@ -1,0 +1,55 @@
+= Nouvelles recommandations pour les services de noms des machines virtuelles de stockage
+:allow-uri-read: 
+
+
+
+
+[[new-recommendations-for-storage-vm-name-services]]
+=== Nouvelles recommandations pour les services de noms des machines virtuelles de stockage
+
+Workload Factory inclut désormais les recommandations suivantes pour les services de noms des VM de stockage dans l'analyse d'architecture optimisée :
+
+*Redondance des serveurs DNS et LDAP* : Il est recommandé d’installer au moins deux serveurs DNS sur les machines virtuelles de stockage utilisant DNS, et au moins deux serveurs LDAP sur les machines virtuelles de stockage utilisant LDAP. La défaillance d’un seul serveur peut bloquer la résolution de noms, l’authentification de domaine ou l’accès NFS.
+
+
+
+[[volumes-explorer-enhancements]]
+=== Améliorations de l'explorateur de volumes
+
+
+
+==== Nouvelles colonnes du tableau de l’explorateur de volumes
+
+Le tableau Volumes explorer comprend les nouvelles colonnes suivantes :
+
+* *Taille utilisée logique* : indique l’espace que les clients voient comme utilisé, avant les gains d’efficacité du stockage. Cette colonne s’affiche par défaut.
+* *Chemin de jonction* : indique le chemin de jonction d’un volume.
+
+
+
+
+==== Gérer les points de montage dans Volumes explorer
+
+Vous pouvez désormais gérer l’emplacement de montage des volumes dans le namespace d’une VM de stockage directement depuis Volumes explorer. Sélectionnez *Manage mount points* dans le menu *Advanced* d’un volume pour afficher le namespace de la VM de stockage sous forme d’arborescence, puis monter, démonter ou modifier le point de montage (chemin de jonction) du volume. Workload Factory vérifie les dépendances avant de démonter un volume. Vous ne pouvez pas démonter un volume sous lequel d’autres volumes sont montés, et un avertissement s’affiche si le volume comporte des partages SMB.
+
+link:https://docs.netapp.com/us-en/workload-fsx-ontap/manage-volume-settings.html["Apprenez à gérer les points de montage"]
+
+
+
+==== Chemins de jonction imbriqués pour les nouveaux volumes
+
+Lorsque vous créez un volume, vous pouvez désormais saisir un chemin de jonction imbriqué, tel que `/test1/test2`, dans la section *Configuration avancée*.
+
+link:https://docs.netapp.com/us-en/workload-fsx-ontap/create-volume.html["Apprenez à créer un volume"] === Règles personnalisées Les règles personnalisées, disponibles dans *Well-architected* > *Règles personnalisées*, vous permettent de démarrer une règle à partir d’une configuration Well-architected et de recevoir une notification lorsqu’une exécution planifiée se termine.
+
+
+
+==== Personnalisez une configuration bien architecturée en tant que règle personnalisée
+
+Vous pouvez créer une règle personnalisée à partir d’une configuration bien architecturée afin d’appliquer votre propre seuil ou périmètre tout en conservant la bonne pratique d’origine. Workload Factory ouvre les règles personnalisées avec une invite modifiable basée sur cette configuration. La règle commence à l’état de brouillon, et sa description indique sur quelle configuration elle est basée.link:https://docs.netapp.com/us-en/workload-fsx-ontap/improve-configurations.html["Apprenez-en davantage sur la personnalisation d'une configuration bien architecturée"]
+
+
+
+==== Recevez des notifications pour les exécutions planifiées de règles personnalisées
+
+Activez les notifications pour une règle personnalisée planifiée afin d'obtenir des résultats sans vous connecter à Workload Factory. Vous pouvez recevoir des notifications après chaque exécution planifiée ou uniquement en cas d'échec ou de réussite partielle. Les notifications sont envoyées via les canaux que vous avez déjà configurés. Les tests manuels n'envoient pas de notifications. link:https://docs.netapp.com/us-en/workload-fsx-ontap/manage-custom-rules.html["Apprenez-en davantage sur les notifications relatives aux règles personnalisées planifiées"]
