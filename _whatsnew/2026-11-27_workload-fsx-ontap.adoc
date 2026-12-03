@@ -1,0 +1,44 @@
+= Améliorations du tableau de bord bien architecturé
+:allow-uri-read: 
+
+
+
+
+[[well-architected-dashboard-enhancements]]
+=== Améliorations du tableau de bord bien architecturé
+
+Workload Factory inclut désormais les améliorations suivantes dans le tableau de bord bien architecturé.
+
+
+
+==== Nouvelles recommandations pour les charges de travail SAP HANA dans l’analyse Well-Architected
+
+Workload Factory inclut désormais les configurations SAP HANA suivantes dans l’analyse bien architecturée des systèmes de fichiers FSx for ONTAP :
+
+* *Protection contre les ransomwares pour SAP HANA* : il est recommandé de désactiver la protection autonome contre les ransomwares avec IA (ARP/AI) de NetApp sur les volumes de données et de journaux SAP HANA et de les protéger avec des instantanés inviolables SnapCenter.
+* *Déploiement en zone de disponibilité unique* : il est recommandé de placer les volumes de données et de journaux SAP HANA sur un système de fichiers Single-AZ.
+* *VM de stockage dédiée pour SAP HANA* : il est recommandé d’utiliser une VM de stockage dédiée à SAP HANA.
+* *VM de stockage distinctes pour les volumes de données et de journaux* : il est recommandé de fournir les volumes de données et de journaux SAP HANA à partir de VM de stockage distinctes.
+* *Volumes dédiés* : recommande des volumes SAP HANA distincts pour les données, les journaux et le partage.
+* *Style de volume* : recommande les volumes FlexVol® pour les données, les journaux et les volumes partagés SAP HANA.
+* *Taille maximale de transfert TCP NFS* : il est recommandé de définir la taille maximale de transfert TCP NFS sur 262144 sur les machines virtuelles de stockage qui assurent le service SAP HANA.
+* *Placement du sous-réseau* : il est recommandé de déployer l’instance EC2 qui exécute SAP HANA dans le même sous-réseau que le système de fichiers qui contient les volumes SAP HANA.
+* *Instantanés cohérents avec l'application* : il est recommandé de protéger les volumes de données SAP HANA avec le plug-in SnapCenter pour SAP HANA ou des instantanés de données SAP HANA.
+* *Hiérarchisation des données froides* : recommande la politique de hiérarchisation « Aucune » pour les données SAP HANA, les journaux et les volumes partagés, afin que les données actives de la base de données restent sur un stockage haute performance.
+
+
+
+
+==== Nouvelles recommandations pour les charges de travail Kubernetes dans l’analyse bien architecturée
+
+Workload Factory inclut désormais les configurations Kubernetes suivantes dans l’analyse Well-Architected des systèmes de fichiers FSx for ONTAP :
+
+* *Expiration du snapshot* : il est recommandé de supprimer le VolumeSnapshot dans Kubernetes afin que Kubernetes et le stockage restent synchronisés.
+* *Volumes NAS inactifs* et *Périphériques de blocs inactifs* : recommande d’archiver les données dans le niveau du pool de capacité ou de supprimer les volumes persistants dans Kubernetes.
+* *Utilisez Trident pour les volumes persistants Kubernetes* : il est recommandé d’assurer le provisionnement des volumes persistants Kubernetes avec NetApp Trident afin que Kubernetes gère l’intégralité du cycle de vie du volume.
+* *Modèle de provisionnement Trident* : recommande l’utilisation du provisionnement Trident NAS Economy pour les environnements Kubernetes à grande échelle.
+* *Nombre de volumes* : il est recommandé de réduire le nombre de volumes sur un système de fichiers avant qu’il n’atteigne sa limite de volumes afin que Kubernetes puisse créer de nouveaux volumes persistants une fois la limite atteinte.
+* *Marge de capacité du volume* : pour les volumes qui prennent en charge les volumes persistants Kubernetes, il est recommandé d’étendre la réclamation de volume persistant ou d’utiliser une _Autogrow Policy_ Trident plutôt que de redimensionner le volume. Le seuil de 80 % reste inchangé.
+
+
+link:https://docs.netapp.com/us-en/workload-fsx-ontap/configuration-analysis.html["En savoir plus sur l’analyse Well-Architected."]
